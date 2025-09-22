@@ -1,0 +1,21 @@
+version: "3.9"
+
+services:
+  # Frontend Service  
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.production
+    env_file:
+      - .env
+    ports:
+      - "80:80"
+    volumes:
+      - .env:/app/.env:ro
+    networks:
+      - backroom-shared-network
+    restart: unless-stopped
+
+networks:
+  backroom-shared-network:
+    external: true

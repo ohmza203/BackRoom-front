@@ -1,0 +1,56 @@
+version: "3.9"
+
+services:
+  # Frontend Service - Production
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.production
+    ports:
+      - "80:80"
+    environment:
+      # Backend API URL
+      - API_BASE_URL=${API_BASE_URL:-http://backend:8080}
+      - NODE_ENV=production
+    networks:
+      - backroom-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    depends_on:
+      - backend
+
+  # Backend Service Reference (for networking)
+  backend:
+    image: backroom-backend:latest
+    ports:
+      - "8080:8080"
+    environment:
+      # Database Configuration (from Terraform/EC2)
+      - DB_HOST=${DB_HOST}
+      - DB_PORT=${DB_PORT:-3306}
+      - DB_NAME=${DB_NAME}
+      - DB_USER=${DB_USER}
+      - DB_PASSWORD=${DB_PASSWORD}
+      
+      # AWS Configuration (IAM Role on EC2)
+      - AWS_REGION=${AWS_REGION}
+      - AWS_S3_BUCKET=${AWS_S3_BUCKET}
+      
+      # Application Configuration
+      - NODE_ENV=production
+      - JWT_SECRET=${JWT_SECRET}
+      - API_PORT=8080
+      
+      # CORS Configuration
+      - CORS_ORIGIN=${FRONTEND_URL}
+    networks:
+      - backroom-network
+    restart: unless-stopped
+
+networks:
+  backroom-network:
+    driver: bridge

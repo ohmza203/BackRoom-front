@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+	--app-bg: #f8fafc; /* A lighter, cleaner gray */
+}
+
+.dark {
+	--app-bg: #0f172a; /* Dark background for dark mode */
+}
+
+html, body, #root {
+	height: 100%;
+}
+
+body {
+	font-family: 'Inter', 'Noto Sans Thai', sans-serif;
+	background: var(--app-bg);
+	color: #334155; /* A softer black for better readability */
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+.dark body {
+	color: #e2e8f0; /* Light text for dark mode */
+}
+
+h1, h2, h3, h4, h5, h6 {
+	color: #1e293b; /* Dark heading color for light mode */
+}
+
+.dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6 {
+	color: #f1f5f9; /* Light heading color for dark mode */
+}
